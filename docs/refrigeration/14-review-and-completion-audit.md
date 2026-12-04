@@ -52,3 +52,5 @@ Implement persistent IDs/definitions/ports/pieces, transactional editing and par
 ## Later source supplements
 
 The [FlowLine investigation](15-flowline-investigation.md) was requested after the independent reviews above. It adds targeted source/build/probe evidence and C49-C54. The earlier advisor/reviewer conclusions do not claim to have reviewed this later supplement; its verification and scope are recorded separately. The original 17-collection/26-context source register and C01-C48 review remain a dated baseline, not an exhaustive count of all subsequent research.
+
+The later [codebase foundation evaluation](16-codebase-foundation-evaluation.md) has its own source audits, selected builds/tests and independent decision review. The earlier documentation-review verdict does not stand in for that later technical evaluation.

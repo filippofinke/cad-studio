@@ -21,10 +21,11 @@ Status: proposed product specification, grounded in a working conceptual prototy
 | [Focused check results](13-focused-check-results.md) | Drawing/sidecar, station workflow and component-family findings |
 | [Completion and independent review](14-review-and-completion-audit.md) | Requested-deliverable crosswalk, review outcomes and publication boundary |
 | [FlowLine investigation](15-flowline-investigation.md) | Verified starter tests, concrete editing/export defects and isometric integration lessons |
+| [Codebase foundation evaluation](16-codebase-foundation-evaluation.md) | Four host options, 20 Zenit packages, verified builds/tests and staged decision |
 
 ## Decision summary
 
-Reuse the native application shell, agent adapters, geometry execution, viewer and drawing infrastructure. Invest primarily in engineering records, reusable components, editing tools and engineering workflows. Generated Python and meshes become derived artifacts rather than the authoritative project.
+Retain the current native application host for the next R1 slice; put engineering authority in independent packages and reuse agent/geometry/viewer/drawing infrastructure through adapters. The [codebase evaluation](16-codebase-foundation-evaluation.md) records why a whole-app migration or blank rewrite is not presently recommended. Invest primarily in engineering records, reusable components, editing tools and engineering workflows. Generated Python and meshes become derived artifacts rather than the authoritative project.
 
 Start with a reusable valve station vertical slice. Introduce a minimal P&ID representation early to prove shared identity. Expand into equipment arrangements and simple connected piping before isometrics, drawing recognition, estimating integration or engineering rules.
 

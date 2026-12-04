@@ -97,3 +97,7 @@ Do not spend the next iteration on branding, twelve workspaces, a large unqualif
 ## Researched model prerequisites
 
 Use the [v3 data model](03-engineering-data-model.md) and [conformance scenarios](10-model-implementation-and-validation.md) when implementing these gates. R1 uses an explicit baseline installation/operating configuration; later concurrent modes, branches and safety/lifecycle records do not require implementing every future solver before the first usable slice.
+
+## Codebase delivery decision
+
+Use the [foundation evaluation](16-codebase-foundation-evaluation.md) to implement R1 in the current host with independent domain/store packages. Do not postpone persistence/identity until after broad package or UI migration. Selected Zenit measurement infrastructure can be adapted incrementally; CircuitPro's rich P&ID behavior does not remove the new physical identity/reconciliation work. Reconsider the host against an actual integrated vertical slice and the documented reversal criteria before broad UI expansion.

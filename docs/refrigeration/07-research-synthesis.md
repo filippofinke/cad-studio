@@ -87,3 +87,7 @@ These are structured unknowns with next actions, not reasons to block conceptual
 ## Next investment
 
 Implement one complete R1 transaction: create an identified component from a pinned definition, instantiate its ports, connect it, persist it, show it in 3D/minimal P&ID/schedule, edit it, regenerate quantities and issue a clearly conceptual revision. Then expand into R2 equipment arrangements and connected routing. The [validation plan](10-model-implementation-and-validation.md) turns the research into checkable engineering software requirements.
+
+## Subsequent codebase evaluation
+
+The [four-option foundation evaluation](16-codebase-foundation-evaluation.md) adds actual CAD Studio build, current CircuitPro audit, Zenit package/app checks and a narrow cross-component adapter experiment. It recommends retaining the current host for the next R1 delivery while making the engineering core portable. The recommendation does not promote existing scripts, drawing wires or PDF markup records into canonical physical authority, and it does not select a permanent host before the integrated workflow is demonstrated.
