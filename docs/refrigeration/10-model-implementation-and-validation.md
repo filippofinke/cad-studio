@@ -12,12 +12,12 @@ No new production dependency is authorized by this research. SQLite is the propo
 
 | Slice | Deliverable | Inputs / outputs | Acceptance before expansion |
 | --- | --- | --- | --- |
-| A: records and evidence | Versioned IDs, typed Facts/quantities, documents/claims, snapshot resolution and storage | Typed commands → transaction/event + immutable snapshot | C01-C06, C18, C38-C39 |
+| A: records and evidence | Versioned IDs, typed Facts/quantities, documents/claims, snapshot resolution and storage | Typed commands → transaction/event + immutable snapshot | C01-C06, C18, C38-C39, C50 |
 | B: component vertical slice | Definitions/variants, instances/ports, baseline phase/mode, straight PipePiece and joints | Validated snapshot → geometry occurrence mapping + schedule | C07-C10, C13, C44 |
 | C: identity across views | Minimal P&ID, 3D, footprint and schedule linked by ID | Canonical references → representation records/artifacts | C01, C11-C12 |
 | D: coherent conceptual issue | Dependency invalidation, worker recovery and frozen package | Revision → validated staged output manifest | C14-C17 |
 | E: equipment and routed piping | Typed equipment property groups, branches/fittings, envelopes/support evidence, scenario resolution | Equipment ports + reviewed spec → routes, pieces and findings | C19-C23, C37, C40 |
-| F: downstream capabilities | Isometrics, observation adapters, estimate deltas and qualified calculations | Dependable records → separately validated projections | C24-C36, C41-C43, C45-C48 |
+| F: downstream capabilities | Isometrics, observation adapters, estimate deltas and qualified calculations | Dependable records → separately validated projections | C24-C36, C41-C43, C45-C54 |
 
 A-D together deliver R1; E delivers R2. F follows only after underlying record gates are dependable. This is not an instruction to implement every later-stage table before R1.
 
@@ -86,6 +86,19 @@ Save an equipment/component schedule and a separate PipePiece length schedule. E
 | C46 | Compressor option or weight exclusion changes | Motor-excluded mass remains incomplete for installed load; oil-cooling ports/heat destination and stage-specific rating invalidate dependents | Focused OEM component review |
 | C47 | Evaporator series/parallel defrost or shipping-support option | Internal passage/valve configuration, rating/certification scope and installed-support review update independently | Focused OEM component review |
 | C48 | Instrument observation without exact datasheet/calibration | No invented process fitting/range/trip setting; qualification remains unknown and process/signal ports distinct | Component evidence gap |
+
+## FlowLine-derived interaction and output scenarios
+
+Supplementary evidence is in the [FlowLine investigation](15-flowline-investigation.md). These remain future CAD Studio acceptance requirements; the independent starter's ten supplied passing tests are a separate result.
+
+| ID | Scenario | Required evidence/result | Basis |
+| --- | --- | --- | --- |
+| C49 | Reverse-axis, diagonal and riser edit through actual view transform; pan/pick after zoom | All signed directions/selected plane/depth honored; on-lattice points stable; no cumulative pan drift; projected overlap disambiguated without changing physical lengths | FlowLine math probes and gesture source |
+| C50 | Switch projects before undo or inject save failure | Only selected project's command history applies; stale writes reject; failure has visible unsaved/retry state and preserved committed records | FlowLine undo/save probes |
+| C51 | Same primary size with different reducer/tee/olet/flange configuration | Distinct procurement rows/definition pins and member mappings; no retroactive change from project defaults | FlowLine reducer BOM probe |
+| C52 | Free sketch or unit/mode switch used for takeoff | Explicit scale/physical-unit basis; conversion changes display correctly; no suffix-only relabel or invented cut length | FlowLine unit probe |
+| C53 | Export text with quotes, separators and line breaks | CSV parse-back recovers exact field values, row identities and quantities | FlowLine CSV failure |
+| C54 | Fifty-row BOM, single glyph/empty drawing, remote annotations and each page/style option | Every required row visible across pages; full rendered bounds fit; header/footer reserve respected; chosen options actually applied and parity reviewed | FlowLine PDF probes and option source |
 
 These scenarios require actual domain/storage/job/adapter tests once implemented, plus manual drawing and interaction review. A documentation linter cannot prove these behaviors.
 

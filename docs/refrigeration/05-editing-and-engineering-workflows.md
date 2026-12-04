@@ -88,3 +88,7 @@ The [expanded source crosswalk](12-source-integration-and-model-deltas.md) adds 
 Drawing intake identifies view regions, legend scope, crop/rotation and calibrated scale per panel. A mixed plan/isometric sheet cannot share one measurement transform. Highlight unresolved OPCs, unclaimed linework and excluded regions with a named coverage denominator; never display successful parsing as completed engineering review.
 
 The quantity inspector shows known subtotals and unresolved/excluded member counts, with source/method links. The catalog inspector shows original token, parsed alternatives, field-specific OEM bindings and use restrictions. Accepting an inferred correction requires its own scoped decision; it does not manufacture OEM confirmation.
+
+## Isometric interaction contract
+
+A 2D isometric projection cannot uniquely reconstruct a 3D point. Physical edits require explicit plane/axis/depth constraints and the same validated command boundary as layout edits. Pan and picking operate in declared view frames with screen-space tolerance and depth disambiguation; negative directions, risers and diagonal constraints need end-to-end tests. Undo/redo history is project/revision-scoped. Save failure produces visible unsaved/retry state rather than silently presenting an in-memory edit as durable. The [FlowLine review](15-flowline-investigation.md) supplies concrete counterexamples; glyph and annotation edits must remain separate from physical route/length changes.

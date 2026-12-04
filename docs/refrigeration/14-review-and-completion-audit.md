@@ -32,9 +32,9 @@ Both reviewers independently examined the published documentation snapshot `274d
 
 Reviews did not rerun source applications, engineering calculations or external reference verification. Previously executed tests and experiments remain attributed to their actual commands and evidence. Detailed advisor/reviewer reports are retained privately alongside source reports, hashes and logs. This follow-up changes only terminology, documentation navigation and this audit record; it adds no product implementation or new engineering claim.
 
-## Verification and publication state
+## Verification and publication state at the review follow-up
 
-After the review follow-up, documentation verification passed:
+After the review follow-up, documentation verification passed at snapshot `045cbd82414c77aa0128cffcff3a50a99c97fed4` (these are historical counts; later supplements have their own checks):
 
 - Markdown lint: 15 files, zero issues; long-line and table-width rules remain disabled consistently with the existing documentation configuration.
 - Relative file/heading links: 111 valid.
@@ -48,3 +48,7 @@ Publication is on the research branch in [PR #2](https://github.com/dsmithnh3/ca
 ## Remaining work is implementation or project qualification
 
 Implement persistent IDs/definitions/ports/pieces, transactional editing and parameter validation; stage outputs from one revision; then prove reopen and shared identity across minimal P&ID, 3D and schedules. Resolve the documented qualified-source, owner-specification, project-tolerance, review-policy, receiver-contract and redistributable-fixture decisions during their owning release gates. These explicit open items do not make the research documents incomplete, and this completion audit does not mark them implemented.
+
+## Later source supplements
+
+The [FlowLine investigation](15-flowline-investigation.md) was requested after the independent reviews above. It adds targeted source/build/probe evidence and C49-C54. The earlier advisor/reviewer conclusions do not claim to have reviewed this later supplement; its verification and scope are recorded separately. The original 17-collection/26-context source register and C01-C48 review remain a dated baseline, not an exhaustive count of all subsequent research.

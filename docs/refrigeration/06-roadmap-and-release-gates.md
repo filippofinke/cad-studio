@@ -68,7 +68,7 @@ Define performance targets after measuring representative small and larger synth
 
 Generate piping isometrics from dependable route, fitting, joint and spool records. Include line/service IDs, component tags, elevations, slopes where applicable, fitting/end details, weld IDs, individual pipe-piece cut lengths within spools and bill of materials.
 
-Gate: independently reconcile drawing dimensions and quantities with records for straight, branched and reduced routes. Test orientation changes, hidden branches and revisions. Isometric annotation must not alter route geometry. Engineering issue remains separately controlled.
+Gate: independently reconcile drawing dimensions and quantities with records for straight, branched and reduced routes. Include signed-axis/plane/riser edits, multi-size fitting BOM identity, CSV parse-back, PDF pagination, complete glyph/annotation bounds and actual page-option application; the [FlowLine investigation](15-flowline-investigation.md) demonstrates failures that positive unit tests miss. Test orientation changes, hidden branches and revisions. Isometric annotation must not alter route geometry. Engineering issue remains separately controlled.
 
 ## R4: drawing recognition and estimating integration
 

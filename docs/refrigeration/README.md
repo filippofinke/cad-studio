@@ -20,6 +20,7 @@ Status: proposed product specification, grounded in a working conceptual prototy
 | [Source integration and model deltas](12-source-integration-and-model-deltas.md) | Evidence crosswalk, imports, quantity completeness and investment order |
 | [Focused check results](13-focused-check-results.md) | Drawing/sidecar, station workflow and component-family findings |
 | [Completion and independent review](14-review-and-completion-audit.md) | Requested-deliverable crosswalk, review outcomes and publication boundary |
+| [FlowLine investigation](15-flowline-investigation.md) | Verified starter tests, concrete editing/export defects and isometric integration lessons |
 
 ## Decision summary
 
