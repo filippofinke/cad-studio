@@ -14,7 +14,7 @@ Status: proposed implementation crosswalk, based on the [expanded source review]
 | OEM tables/workbooks | Variant joins, sparse cells, merged headers and conditional units alter meaning | SourceTableBinding, SourceValueEncoding and competing field claims | R1 catalog evidence; R2 broader library |
 | OEM review flags | Parsed/corrected does not mean OEM-confirmed or permitted for engineering use | ReviewFlag and claim-scoped use restriction | Catalog publication |
 | OEM rating/factor data | Cooling duty, nominal tons, heat rejection and motor power differ | RatingBasis, AggregationBasis, CorrectionMethod and HeatBalanceBoundary | R2 cases; qualified calculations later |
-| Pump/valve manuals | Aux interfaces, module-dependent operation and startup restrictions omitted by body models | Typed ports, internal paths, OperatingCase and ProcedureTemplateRevision | R2 equipment |
+| Pump/valve manuals | Aux interfaces, module-dependent operation and startup restrictions omitted by body models | Typed ports, internal paths, OperatingMode/OperatingConfiguration, DesignCase and ProcedureTemplateRevision | R2 equipment |
 | Vessel drawing/form | Multiple chambers, nozzle datums, paired pressure/temperature limits | FluidChamber, PressureBoundary and NozzleScheduleEntry | R2 vessel |
 | Fabrication drawings/BOM | Nested kits, piece lengths, welds and traceability exceed shape list | BOMDefinitionRevision/BOMLine, WeldRecord and FabricationTraceability | R3 fabrication |
 | Charge/insulation worksheets | Region fill, conditional source units and accessories change quantities | FillState, InventoryStateAssignment and InsulationAssignment | R2 records; qualified inventory later |

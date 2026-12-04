@@ -19,6 +19,7 @@ Status: proposed product specification, grounded in a working conceptual prototy
 | [Expanded source coverage](11-expanded-source-coverage.md) | All 17 supplied collections, current mains, actual scope and exclusions |
 | [Source integration and model deltas](12-source-integration-and-model-deltas.md) | Evidence crosswalk, imports, quantity completeness and investment order |
 | [Focused check results](13-focused-check-results.md) | Drawing/sidecar, station workflow and component-family findings |
+| [Completion and independent review](14-review-and-completion-audit.md) | Requested-deliverable crosswalk, review outcomes and publication boundary |
 
 ## Decision summary
 
