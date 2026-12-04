@@ -4,7 +4,7 @@ Status: proposed. Canonical names and fields are defined in the [data model](03-
 
 ## Definition, instance and representation
 
-A definition is a versioned catalog item. An instance is a specific project object with persistent identity and a pinned definition revision. Its body, footprint, diagram symbol, access zones and schedule row are linked representations. Copying an instance creates a new UUID and requires tag allocation; changing placement does not create a new instance.
+A definition is a versioned catalog item; distinguish its product family and orderable configuration from installed identity using the researched data model. An instance is a specific project object with persistent identity and a pinned definition revision. Its body, footprint, diagram symbol, access zones and schedule row are linked representations. Copying an instance creates a new UUID and requires tag allocation; changing placement does not create a new instance.
 
 A geometry template consumes typed parameters and returns named bodies, stable port keys, envelopes and diagnostics. It must not assign engineering ratings from body size. Geometry caches use definition revision, parameter hash and toolchain version. Preserve exact geometry for export and simplified meshes for navigation.
 
@@ -26,7 +26,7 @@ Initial library: hand valve, strainer, solenoid, check, regulator, straight spoo
 
 ## Explicit connection ports
 
-Each process port records a stable key, outward axis, connection face origin, nominal size system/size, OD, bore if known, end type, material, rating and flow constraints. Equipment nozzle coordinates are relative to the equipment origin. Rotating equipment transforms its ports; it does not change their identity.
+Each process port records a stable key, outward axis, connection face origin, nominal size system/size, OD, bore if known, end type, material, rating and mode-specific flow constraints. Equipment nozzle coordinates are relative to the equipment origin. Rotating equipment transforms its ports; it does not change their identity.
 
 Connection evaluation reports compatible, incompatible or unknown with reasons:
 
@@ -63,3 +63,7 @@ Retire incorrect definitions without deleting historical revisions. Notify affec
 For every initial definition, demonstrate default/minimum/maximum valid values, rejected invalid values, deterministic geometry and stable port IDs. Verify mirrored or rotated placement, missing source handling, unknown ratings, export labels and round-trip project persistence. A manufacturer model import must not automatically mark its metadata verified.
 
 For a station template, expose assembly interface ports and parameter constraints. Internal component IDs belong to instances created from the template. Reapplying a template must present a change preview rather than replacing all children and losing review history.
+
+## Research alignment
+
+Use independent physical, insulation, service, removal and airflow envelopes; fixed OEM geometry must not be stretched to fit. Persist individual PipePiece lengths inside fabricated Spool assemblies. Catalog qualification, installed identity and project applicability remain separate decisions. See the [research synthesis](07-research-synthesis.md) and [source register](09-primary-source-register.md).

@@ -8,10 +8,14 @@ Status: proposed product specification, grounded in a working conceptual prototy
 | --- | --- |
 | [Concept and capabilities](01-concept-and-capabilities.md) | Product boundary, users, capabilities and investment decisions |
 | [Valve station proof of concept](02-valve-station-proof-of-concept.md) | Evidence, limitations, drawing review and concrete gaps |
-| [Engineering data model](03-engineering-data-model.md) | Canonical entities, fields, relationships and invariants |
+| [Engineering data model](03-engineering-data-model.md) | Researched v2 domain contract: entities, fields, relationships and invariants |
 | [Reusable component system](04-reusable-component-system.md) | Catalog definitions, instances, ports, envelopes and qualification |
 | [Editing and engineering workflows](05-editing-and-engineering-workflows.md) | Commands, validation, review, issue and recovery behavior |
 | [Roadmap and release gates](06-roadmap-and-release-gates.md) | Working proofs first, vertical slice and measurable release criteria |
+| [Research synthesis](07-research-synthesis.md) | Findings, revised decisions, reuse strategy and unresolved inputs |
+| [Repository evidence](08-repository-evidence.md) | 18 targeted codebase inspections, snapshots and reuse limits |
+| [Primary-source register](09-primary-source-register.md) | 30 official/OEM/open-specification source groups and limitations |
+| [Model implementation and validation](10-model-implementation-and-validation.md) | Bounded slices, migration strategy and 28 acceptance scenarios |
 
 ## Decision summary
 
@@ -32,3 +36,7 @@ Customer files, local project artifacts and manufacturer assets are not included
 The data model document owns entity terminology. The component document owns catalog qualification. The workflow document owns state transitions. The roadmap owns release gates. Changes that contradict another document must update both in the same PR.
 
 Use `verified`, `proposed`, `unknown` and `deferred` explicitly. Unknown dimensions or ratings remain unknown; illustrative geometry must not silently become verified data. Numerical suitability percentages are not evidence of readiness.
+
+## Research update
+
+The v2 model proposal incorporates targeted existing-repository research and current primary internet references. Read the research synthesis before choosing implementation scope. Source contracts and tests were inspected, not executed; the research does not qualify solvers or regulatory compliance. No private source code, customer files or licensed standards tables are included.

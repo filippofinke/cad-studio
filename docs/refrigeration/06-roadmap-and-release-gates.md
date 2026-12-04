@@ -35,7 +35,7 @@ Implement the [data model](03-engineering-data-model.md), initial [component cat
 1. Create the three-service station from definitions; save 40 baseline instances matching the proof fixture categories.
 2. Display individual IDs, tags, ports, lengths and unknowns in the inspector/schedule.
 3. Render a minimal P&ID using the same component and logical-connection IDs.
-4. Retag a valve, move it 100 mm within a valid range and regenerate. Unrelated IDs remain unchanged; adjacent spool changes reconcile with geometry.
+4. Retag a valve, move it 100 mm within a valid range and regenerate. Unrelated IDs remain unchanged; adjacent pipe-piece length changes reconcile with geometry.
 5. Insert another valve with a new UUID and explicit port connections. Existing identities persist; counts and affected lengths update.
 6. Attempt spacing that overlaps components. The command rejects or remains an explicitly invalid draft; no silent spool loss and no validated export.
 7. Save, close and reopen. Canonical IDs, transforms, topology, values and knowledge statuses match exactly.
@@ -64,7 +64,7 @@ Define performance targets after measuring representative small and larger synth
 
 ## R3: isometrics and installation documentation
 
-Generate piping isometrics from dependable route, fitting, joint and spool records. Include line/service IDs, component tags, elevations, slopes where applicable, fitting/end details, weld IDs, spool cut lengths and bill of materials.
+Generate piping isometrics from dependable route, fitting, joint and spool records. Include line/service IDs, component tags, elevations, slopes where applicable, fitting/end details, weld IDs, individual pipe-piece cut lengths within spools and bill of materials.
 
 Gate: independently reconcile drawing dimensions and quantities with records for straight, branched and reduced routes. Test orientation changes, hidden branches and revisions. Isometric annotation must not alter route geometry. Engineering issue remains separately controlled.
 
@@ -91,3 +91,7 @@ Gate: reviewed known-answer calculations, boundary cases, unit conversions and n
 7. Isometrics, recognition, estimate exchange and reviewed rules after prior gates pass.
 
 Do not spend the next iteration on branding, twelve workspaces, a large unqualified catalog or more elaborate printable models. Those do not resolve the demonstrated reliability gaps.
+
+## Researched model prerequisites
+
+Use the [v2 data model](03-engineering-data-model.md) and [28 conformance scenarios](10-model-implementation-and-validation.md) when implementing these gates. R1 uses an explicit baseline installation/operating configuration; later concurrent modes, branches and safety/lifecycle records do not require implementing every future solver before the first usable slice.
