@@ -8,14 +8,17 @@ Status: proposed product specification, grounded in a working conceptual prototy
 | --- | --- |
 | [Concept and capabilities](01-concept-and-capabilities.md) | Product boundary, users, capabilities and investment decisions |
 | [Valve station proof of concept](02-valve-station-proof-of-concept.md) | Evidence, limitations, drawing review and concrete gaps |
-| [Engineering data model](03-engineering-data-model.md) | Researched v2 domain contract: entities, fields, relationships and invariants |
+| [Engineering data model](03-engineering-data-model.md) | Researched v3 domain contract: entities, fields, relationships and invariants |
 | [Reusable component system](04-reusable-component-system.md) | Catalog definitions, instances, ports, envelopes and qualification |
 | [Editing and engineering workflows](05-editing-and-engineering-workflows.md) | Commands, validation, review, issue and recovery behavior |
 | [Roadmap and release gates](06-roadmap-and-release-gates.md) | Working proofs first, vertical slice and measurable release criteria |
 | [Research synthesis](07-research-synthesis.md) | Findings, revised decisions, reuse strategy and unresolved inputs |
-| [Repository evidence](08-repository-evidence.md) | 18 targeted codebase inspections, snapshots and reuse limits |
+| [Repository evidence](08-repository-evidence.md) | Original 18-context review, expanded current-main findings and reuse limits |
 | [Primary-source register](09-primary-source-register.md) | 30 official/OEM/open-specification source groups and limitations |
-| [Model implementation and validation](10-model-implementation-and-validation.md) | Bounded slices, migration strategy and 28 acceptance scenarios |
+| [Model implementation and validation](10-model-implementation-and-validation.md) | Acceptance scenarios and migration gates |
+| [Expanded source coverage](11-expanded-source-coverage.md) | All 17 supplied collections, current mains, actual scope and exclusions |
+| [Source integration and model deltas](12-source-integration-and-model-deltas.md) | Evidence crosswalk, imports, quantity completeness and investment order |
+| [Focused check results](13-focused-check-results.md) | Drawing/sidecar, station workflow and component-family findings |
 
 ## Decision summary
 
@@ -27,7 +30,7 @@ Initial navigation has three areas: Project, Layout and Documents. Specialized e
 
 ## Evidence and scope
 
-The source review used commit `ed2ccaf44d3948f2e60339cdd018bae3e76aa44f`. The local Test Project was inspected on 2026-12-04; its geometry was independently rebuilt and checked. See the [evidence report](02-valve-station-proof-of-concept.md) for exactly what was and was not verified.
+The CAD Studio baseline source review used commit `ed2ccaf44d3948f2e60339cdd018bae3e76aa44f`. The local Test Project was inspected on 2026-12-04; its geometry was independently rebuilt and checked. See the [evidence report](02-valve-station-proof-of-concept.md) for exactly what was and was not verified.
 
 Customer files, local project artifacts and manufacturer assets are not included here. The existing upstream license remains unchanged. Additional libraries and asset redistribution require their own review; this specification authorizes no new production dependency.
 
@@ -39,4 +42,4 @@ Use `verified`, `proposed`, `unknown` and `deferred` explicitly. Unknown dimensi
 
 ## Research update
 
-The v2 model proposal incorporates targeted existing-repository research and current primary internet references. Read the research synthesis before choosing implementation scope. Source contracts and tests were inspected, not executed; the research does not qualify solvers or regulatory compliance. No private source code, customer files or licensed standards tables are included.
+The v3 model proposal incorporates expanded current-main repository research, actual Drive/DEVONthink/local evidence and primary internet references. Read the research synthesis before choosing implementation scope. Most source suites were inspected only; 114 targeted Bidwright pure/mock-domain tests were executed and passed. The focused-check report distinguishes station regeneration checks from absent product capabilities. The research does not qualify solvers or regulatory compliance. No private source code, customer files or licensed standards tables are included.

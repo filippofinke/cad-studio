@@ -4,11 +4,11 @@ Research date: 2026-12-04. Recommendation: retain CAD Studio's application and g
 
 ## Scope and evidence quality
 
-The account inventory contained 450 repositories. Name/description triage identified 126 potential CAD, refrigeration, P&ID, safety or estimating candidates. Targeted source inspection covered 18 relevant repositories/workspaces beyond CAD Studio, plus the installed refrigeration plugin's guidance. This is a relevance-driven investigation, not an exhaustive audit of all repository contents. Fork presence, README claims and test filenames do not establish production readiness.
+The account inventory contained 450 repositories. Name/description triage identified 126 potential CAD, refrigeration, P&ID, safety or estimating candidates. The original targeted pass covered 18 repositories/workspaces beyond CAD Studio. The expanded pass revisited Bidwright main, added two CircuitPro contexts and six contract-bearing sources, for 26 contexts, plus the installed refrigeration plugin guidance. The expanded review also inspected relevant content in all 17 unique supplied source collections; see the [coverage register](11-expanded-source-coverage.md). This is a relevance-driven investigation, not an exhaustive audit of all repository contents. Fork presence, README claims and test filenames do not establish production readiness.
 
 The research combined actual local/remote source contracts with 30 primary-source groups: government requirements/guidance, standards-publisher metadata, OEM literature, open engineering exchange specifications and geometry/units/property documentation. The [source register](09-primary-source-register.md) records what each source supports and its limitations. The [repository register](08-repository-evidence.md) distinguishes implemented structures, guidance-only concepts, uncommitted work and unexecuted tests.
 
-No customer drawings, proprietary product data or private source code are copied into this public documentation. Private findings are summarized as general modeling requirements. No application build, solver qualification, factory acceptance or engineering compliance assessment was performed in this research task.
+No customer drawings, proprietary product data or private source code are copied into this public documentation. Private findings are summarized as general modeling requirements. The Bidwright targeted pure/mock-domain run passed 114 tests; this does not establish database integration or full CI. CircuitPro application builds/tests, solver qualification, factory acceptance and engineering compliance assessment were not performed. The [focused checks](13-focused-check-results.md) record separate geometry/drawing verification.
 
 ## Main finding
 
@@ -40,7 +40,7 @@ The central investment remains records, editing and workflows. Adding more geome
 | Detection becomes an asset | Labels repeat; ambiguous connectors and inferred ports require review | Observation/proposal boundary, external ID maps and explicit unknown endpoints |
 | Export means interchange works | Existing adapters have known losses and unproven conformance | Versioned target validation and loss reports |
 
-These decisions are the synthesis of [R01-R18](08-repository-evidence.md) and [E01-E30](09-primary-source-register.md); they are not a claim that those systems already implement the proposed unified model.
+These decisions combine [repository evidence](08-repository-evidence.md), [expanded sources](11-expanded-source-coverage.md) and [E01-E30](09-primary-source-register.md); they are not a claim that those systems already implement the proposed unified model.
 
 ## Ammonia-specific information that must remain explicit
 

@@ -12,12 +12,12 @@ No new production dependency is authorized by this research. SQLite is the propo
 
 | Slice | Deliverable | Inputs / outputs | Acceptance before expansion |
 | --- | --- | --- | --- |
-| A: records and evidence | Versioned IDs, typed Facts/quantities, documents/claims, snapshot resolution and storage | Typed commands → transaction/event + immutable snapshot | C01-C06, C18 |
-| B: component vertical slice | Definitions/variants, instances/ports, baseline phase/mode, straight PipePiece and joints | Validated snapshot → geometry occurrence mapping + schedule | C07-C10, C13 |
+| A: records and evidence | Versioned IDs, typed Facts/quantities, documents/claims, snapshot resolution and storage | Typed commands → transaction/event + immutable snapshot | C01-C06, C18, C38-C39 |
+| B: component vertical slice | Definitions/variants, instances/ports, baseline phase/mode, straight PipePiece and joints | Validated snapshot → geometry occurrence mapping + schedule | C07-C10, C13, C44 |
 | C: identity across views | Minimal P&ID, 3D, footprint and schedule linked by ID | Canonical references → representation records/artifacts | C01, C11-C12 |
 | D: coherent conceptual issue | Dependency invalidation, worker recovery and frozen package | Revision → validated staged output manifest | C14-C17 |
-| E: equipment and routed piping | Typed equipment property groups, branches/fittings, envelopes/support evidence, scenario resolution | Equipment ports + reviewed spec → routes, pieces and findings | C19-C23 |
-| F: downstream capabilities | Isometrics, observation adapters, estimate deltas and qualified calculations | Dependable records → separately validated projections | C24-C28 |
+| E: equipment and routed piping | Typed equipment property groups, branches/fittings, envelopes/support evidence, scenario resolution | Equipment ports + reviewed spec → routes, pieces and findings | C19-C23, C37, C40 |
+| F: downstream capabilities | Isometrics, observation adapters, estimate deltas and qualified calculations | Dependable records → separately validated projections | C24-C36, C41-C43, C45-C48 |
 
 A-D together deliver R1; E delivers R2. F follows only after underlying record gates are dependable. This is not an instruction to implement every later-stage table before R1.
 
@@ -61,6 +61,31 @@ Save an equipment/component schedule and a separate PipePiece length schedule. E
 | C26 | Reapply estimate exchange and change only specification | Idempotent items; respecification distinct from quantity delta; allowances retained | R09 |
 | C27 | Calculate inventory across overlapping regions | Deduplicate region membership; distinguish maximum intended/estimated/actual and regulated-substance basis | E01-E04 |
 | C28 | Missing phase/property method or safety setting | Unknown/unsupported, never successful engineering check; method/version/input case pinned when available | E10, E12, E20 |
+
+## Expanded evidence and negative scenarios
+
+| ID | Scenario | Required evidence/result | Basis |
+| --- | --- | --- | --- |
+| C29 | Reimport machine output after a manual correction | Replace only producer-owned observations; correction/review history and canonical UUID survive | S01, S11, current mains |
+| C30 | Label-reading accepted; topology unreviewed | Separate decision axes; no implied asset/nozzle/connection approval | S01 |
+| C31 | Proximity junction, free endpoint or ambiguous OPC | Candidate persists with frame/tolerance; accepted physical joint requires explicit ports and reviewed mapping | S01, CircuitPro |
+| C32 | Zero detections or missing ground truth | Evaluation unknown/failed as applicable; never successful empty coverage | S11, S16 |
+| C33 | Partial schedule with unresolved endpoints | Known subtotal plus included/unresolved/excluded counts; no complete-length claim | CircuitPro |
+| C34 | Receiver deletes/recreates rows on re-ingest | Canonical IDs/mappings and manual allowances survive; stale/orphan links shown | Bidwright |
+| C35 | Sparse/merged OEM row joins different configurations | Cell/header/model binding retained; mismatch quarantined, never shifted columns | S02 |
+| C36 | Conditional pressure units, printed dash or blank default | Explicit raw encoding/missing reason; no zero/one/accepted default fabrication | S02, S07 |
+| C37 | Nominal capacity versus actual duty, each versus total power | Rating/aggregation/heat-balance basis preserved; unknown basis blocks qualified result | S02 |
+| C38 | Historical document, conflicting form name or corrected candidate | Competing claim and applicability/use restriction retained; no automatic current/OEM approval | S02-S05 |
+| C39 | Mixed units or ZIP containing installer/companions | Per-context units and member hashes; no execution; missing dependencies explicit | S08 |
+| C40 | Multichamber vessel and nozzle clocking | Chamber-specific paired limits and datum-aware port transforms | S05, S07 |
+| C41 | Nested kit, planned weld and incomplete material certificate | Count role prevents double totals; planned/completed/accepted states remain separate | S07 |
+| C42 | Available water solver or missing interchange validator | Unsupported ammonia method remains unsupported; each not-run validator reported | Additional repository review |
+| C43 | Mixed-scale sheet with unscaled isometric | Measurement uses reviewed view-region transform; schematic/isometric pixels never become fabrication length | Focused visual review |
+| C44 | Invalid spacing omits pieces and still exports | Command rejects or preserves invalid draft; issue gate blocks; last valid package intact | Focused dynamic failure |
+| C45 | Rule proposals conflict, repeat or depend on changed inputs | Versioned applicability, ordering/conflict/termination policy; atomic reviewed commands, stale results | S17 |
+| C46 | Compressor option or weight exclusion changes | Motor-excluded mass remains incomplete for installed load; oil-cooling ports/heat destination and stage-specific rating invalidate dependents | Focused OEM component review |
+| C47 | Evaporator series/parallel defrost or shipping-support option | Internal passage/valve configuration, rating/certification scope and installed-support review update independently | Focused OEM component review |
+| C48 | Instrument observation without exact datasheet/calibration | No invented process fitting/range/trip setting; qualification remains unknown and process/signal ports distinct | Component evidence gap |
 
 These scenarios require actual domain/storage/job/adapter tests once implemented, plus manual drawing and interaction review. A documentation linter cannot prove these behaviors.
 

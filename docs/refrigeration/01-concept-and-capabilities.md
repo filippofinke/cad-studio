@@ -21,7 +21,7 @@ The principal new product investment is dependable engineering data and direct e
 | Layout | Generated station arrangement | Direct placement, snapping, transforms and access envelopes | R2 |
 | Piping | Straight scripted spools | Port-to-port orthogonal routes, fittings and measured lengths | R2 |
 | Validation | Validity and solid-overlap checks | Connection, parameter, access and insulation checks | R1-R2 |
-| Isometrics | Not demonstrated | Route-derived drawings and spool schedules | R3 |
+| Isometrics | Assembly presentation views demonstrated; production piping isometrics absent | Route-derived drawings and spool schedules | R3 |
 | Drawing recognition | Not demonstrated | Evidence-backed proposals requiring confirmation | R4 |
 | Estimating | Counts only | Revisioned quantity exchange and change reconciliation | R4 |
 | Engineering rules | Not demonstrated | Reviewed, versioned rules with applicability and unknowns | R5 |

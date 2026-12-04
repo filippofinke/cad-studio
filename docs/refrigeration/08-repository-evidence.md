@@ -1,6 +1,6 @@
 # Repository evidence and reuse map
 
-Inspected 2026-12-04. Read-only source research; no production records or customer drawings reviewed. Tests mentioned below were inspected for coverage intent, not run. Local dirty/uncommitted state limits reproducibility; remote branches can differ from local HEAD. No code was copied. Private findings are intentionally summarized; unavailable public links do not imply nonexistent evidence.
+Inspected 2026-12-04. Original repository-review scope was read-only source research without production records or customer drawings. Expanded source/drawing review has its own [coverage register](11-expanded-source-coverage.md). Tests in the original R01-R18 pass were inspected for coverage intent; the expanded Bidwright review later executed 114 targeted pure/mock-domain tests successfully. Local dirty/uncommitted state limits reproducibility; remote branches can differ from local HEAD. No code was copied. Private findings are intentionally summarized; unavailable public links do not imply nonexistent evidence.
 
 ## Selection method
 
@@ -82,3 +82,13 @@ Implemented source includes model external IDs, dimensional quantities/method/co
 ## Reuse and verification limits
 
 No dependency, source-code port or manufacturer asset import follows automatically from this map. Check per-file/upstream licenses and project permissions before implementation. Test presence is evidence of intended coverage only. Exact local SHAs do not cover untracked files; the uncommitted refrigeration workspace needs an owner-approved reproducible baseline before implementation reuse.
+
+## Expanded current-main correction
+
+The original R01-R18 sections retain their original snapshot scope. The [expanded register](11-expanded-source-coverage.md) records the current-main Bidwright review, both CircuitPro variants and six additional contract-bearing codebases. Total targeted contexts are now 26, without counting the Bidwright revisit twice.
+
+R09's generic BIM/quantity observations are incomplete as a description of Bidwright original: current main also implements persisted drawing observations/attributes/relations and graph-plan/write consumers. Geometry-derived observation identity must remain separate from physical UUIDs, while receiver model rows can be recreated during ingestion. Attribute truth, existence and review are separate. Schematic relation length is not physical pipe length. The targeted pure/mock-domain suites passed 114 tests; no database integration or full application CI was run.
+
+CircuitPro-main contains substantial P&ID persistence, read-through entity projections, topology grouping, optional scale-aware lengths and approximate ammonia calculations. Equipment/header/OPC/free endpoints still need physical-nozzle resolution. Partial rollups and pressure/phase defaults need explicit migration treatment. CircuitPro_NH3 remains an electrical PCB baseline in the inspected main. Neither name nor shared ancestry makes electrical pins qualified refrigerant ports.
+
+The additional scene SDK implements real typed physical ports and a water-only hydraulic solver; the digitizer implements independent exchange-validator orchestration. Therefore claims that none of the sources has simulation, physical ports or validator machinery would be incorrect. The unresolved gap is the unified reviewed ammonia authority across identity, evidence, physical interfaces, revisions and issue workflows.

@@ -6,7 +6,7 @@ Status: verified conceptual geometry experiment with unverified engineering assu
 
 The existing installed CAD Studio generated a local Test Project from a conceptual industrial ammonia rooftop valve station prompt. Reviewed artifacts were `model.py`, `output/manifest.json`, the six rendered PDF pages and export file presence. The local artifacts are not committed to this public repository.
 
-An independent Python run imported the script, called `build()`, evaluated shape validity and ran `check_collisions()` without calling its export function. This preserved the user's outputs. No STEP round-trip validation, full export timing benchmark, manufacturing review or engineering approval was performed.
+The initial independent run checked build/validity/collisions only. The subsequent focused review regenerated the complete pipeline in isolated copies, reimported STEP, exercised valid/invalid parameter edits and visually inspected all six original sheets. Original user files were preserved. This verifies conceptual generation, not manufacturing or engineering approval. See the [focused results](13-focused-check-results.md) for execution details and absent capabilities.
 
 ## Generated outputs
 
@@ -19,11 +19,13 @@ An independent Python run imported the script, called `build()`, evaluated shape
 
 | Parameter | Generated value |
 | --- | --- |
-| Frame | 144 × 54 × 84 in |
+| Current frame | 221.49 × 54 × 84 in (5625.784 × 1371.6 × 2133.6 mm) |
 | Liquid feed OD / centerline | 33.4 mm, approximately 1.315 in / 36 in |
 | Hot gas OD / centerline | 60.3 mm, approximately 2.375 in / 42 in |
 | Wet suction OD / centerline | 114.3 mm, 4.5 in / 48 in |
-| Print model | 1:20; manifest reports approximately 183 × 105 mm plate footprint |
+| Print model | 1:20; manifest reports approximately 281 × 105 mm plate footprint |
+
+The initial chat reported a 144-in frame, but the inspected current script and outputs use 221.49 in. The original inline length comment and prior documentation were stale; source hashes distinguish this current evidence.
 
 Flow sequences are illustrative, not approved selections:
 
@@ -40,7 +42,7 @@ Detected volumetric overlaps: 0
 Build + validity + overlap check: 0.74 seconds (one local run)
 ```
 
-The count reconciles to 1 frame, 18 spools, 15 valve/strainer components and 6 stanchions. This is not a performance guarantee. The agent reported about 18 seconds for the complete run; that total was not independently reproduced.
+The count reconciles to 1 frame, 18 individual straight pipe pieces, 15 valve/strainer components and 6 stanchions. Full isolated baseline regeneration later completed in 10.2 seconds; STEP reimport retained 40 valid solids and correct bounds. A valid spacing edit completed in 9.2 seconds. These are single local observations, not performance guarantees or reproduction of the historical 18-second timing. The script calls pieces spools, but fabricated Spool assemblies require explicit member/boundary records.
 
 The check first excludes disjoint bounding boxes, then intersects candidate solids and reports common volume above 0.01 mm³. Touching faces, service clearance violations and incompatible connections are outside that check. Its threshold belongs to this experiment, not a future engineering tolerance policy.
 
@@ -63,8 +65,8 @@ The PDF contains conceptual/placeholder notes. This establishes drawing generati
 | --- | --- | --- |
 | Identity | Tags derive from sequence order | Persistent UUIDs; display tags are editable attributes |
 | Persistence | `_META` is temporary; manifest groups types | Save individual components, ports, connections and sources |
-| Invalid edits | Insufficient spacing can omit a spool and warn | Reject invalid command or retain an explicit invalid draft; never silently drop geometry |
-| Export validation | Invalid shapes/overlaps append warnings while exports continue | Severity gates and explicit conceptual export policy |
+| Invalid edits | Tested 50-mm LF spacing omitted four pipe pieces and generated nine overlaps | Reject invalid command or retain an explicit invalid draft; never silently drop geometry |
+| Export validation | Invalid-spacing run exported despite omissions/overlaps; injected STEP failure left new meshes beside old drawings/manifest | Severity gates and explicit conceptual export policy |
 | Pipe representation | Solid cylinders without walls | Separate envelope geometry from material and inventory calculations |
 | Valve dimensions | Proportional multipliers | Qualified definition revisions with manufacturer evidence |
 | Support interface | Flat stanchions meet pipe bottoms | Saddles/clamps, attachments, loads and adequacy review |
@@ -78,4 +80,4 @@ The stack can generate a bounded, coherent conceptual arrangement with separate 
 
 ## Recommended next experiment
 
-Preserve an approved-to-publish synthetic copy of the fixture with input/output hashes and environment versions. Replace temporary metadata with canonical records. Change valve spacing, insert a component, move a line and change OD; verify stable IDs, explicit compatibility outcomes, updated spool lengths and consistent views. Exercise invalid spacing, missing definition and export failure before expanding scope.
+Private isolated hashes, environment records and edit/export checks now exist; preserve a separately approved-to-publish synthetic fixture for CI. Replace temporary metadata with canonical records. Repeat the completed spacing/offset/OD checks against future canonical records, then insert/retag/reopen components to verify stable IDs, explicit compatibility outcomes, updated piece lengths and consistent views. Exercise missing definition and staged-export recovery against the implemented record/worker boundary before expanding scope. Existing script checks are documented separately from these future product gates.

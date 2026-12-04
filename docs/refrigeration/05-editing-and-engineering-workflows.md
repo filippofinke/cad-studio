@@ -80,3 +80,11 @@ Review states are draft → inReview → approved → superseded. Rejection retu
 AI proposes commands with evidence and assumptions. Review previews before applying changes to approved-derived drafts. Do not grant model output direct SQL access or allow generated scripts to redefine authoritative records. Geometry workers consume validated snapshots and return artifacts/diagnostics.
 
 Project controls specify which documents and fields may be sent to external providers. Show what context is included. Logs and public fixtures must exclude secrets and customer content. Tool availability is not permission to transmit project documents.
+
+## Evidence intake and source-scoped editing
+
+The [expanded source crosswalk](12-source-integration-and-model-deltas.md) adds an explicit intake work queue. Keep machine observations, manual corrections, proposed asset associations and accepted engineering records distinct. Re-running a detector replaces only that producer's derived output; it cannot erase a manual correction or promote all old observations. A reviewer selects the decision axis and exact source/entity version. Pending/unreviewed and notes-only records remain visible.
+
+Drawing intake identifies view regions, legend scope, crop/rotation and calibrated scale per panel. A mixed plan/isometric sheet cannot share one measurement transform. Highlight unresolved OPCs, unclaimed linework and excluded regions with a named coverage denominator; never display successful parsing as completed engineering review.
+
+The quantity inspector shows known subtotals and unresolved/excluded member counts, with source/method links. The catalog inspector shows original token, parsed alternatives, field-specific OEM bindings and use restrictions. Accepting an inferred correction requires its own scoped decision; it does not manufacture OEM confirmation.

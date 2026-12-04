@@ -24,6 +24,8 @@ Status: proposed sequencing. No calendar promises or implementation-completeness
 - [ ] Change spacing, one OD and an elevation. Record expected outputs and restore baseline inputs.
 - [ ] Demonstrate invalid spacing, unsupported size and failed export with visible diagnostics.
 
+The [focused review](13-focused-check-results.md) has already completed private baseline/spacing/elevation exports, STEP roundtrip, offset/OD checks, injected partial-export failure and original/edited drawing review. It also reproduced invalid-spacing export despite omitted pieces/overlaps. The checklist remains open for a permission-cleared committed fixture and the intended validated behavior; a reproduced failure is not a passing release gate.
+
 P0 proves geometry feasibility. P1 qualifies a benchmark, not a refrigeration design. Bitwise equality of CAD/PDF files is not required unless the toolchain guarantees it; compare canonical records and semantic geometry metrics with documented tolerances.
 
 ## R1 vertical slice: one usable conceptual workflow
@@ -94,4 +96,4 @@ Do not spend the next iteration on branding, twelve workspaces, a large unqualif
 
 ## Researched model prerequisites
 
-Use the [v2 data model](03-engineering-data-model.md) and [28 conformance scenarios](10-model-implementation-and-validation.md) when implementing these gates. R1 uses an explicit baseline installation/operating configuration; later concurrent modes, branches and safety/lifecycle records do not require implementing every future solver before the first usable slice.
+Use the [v3 data model](03-engineering-data-model.md) and [conformance scenarios](10-model-implementation-and-validation.md) when implementing these gates. R1 uses an explicit baseline installation/operating configuration; later concurrent modes, branches and safety/lifecycle records do not require implementing every future solver before the first usable slice.

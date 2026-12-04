@@ -1,6 +1,6 @@
 # Canonical engineering data model
 
-Status: proposed domain contract v2, researched 2026-12-04; not an implemented database schema or an approved refrigeration design. This replaces the original generic CAD-oriented proposal. A deployed `schemaVersion` must be assigned through tested migrations, not inferred from this document's version.
+Status: proposed domain contract v3, researched 2026-12-04; not an implemented database schema or an approved refrigeration design. This replaces the original generic CAD-oriented proposal. A deployed `schemaVersion` must be assigned through tested migrations, not inferred from this document's version.
 
 Read with the [research synthesis](07-research-synthesis.md), [repository evidence](08-repository-evidence.md), [primary sources](09-primary-source-register.md) and [implementation/validation plan](10-model-implementation-and-validation.md). Source labels below identify evidence; the software entities and field choices are engineering-model proposals, not structures mandated by those sources.
 
@@ -283,3 +283,59 @@ TagPolicy is a versioned configuration containing namespace/scope, pattern, rese
 ## 13. Proof required before implementation claims
 
 Retag, move and insert components without changing unrelated identities; persist/reopen exact values and topology; compute auditable individual piece lengths; show the same ID in minimal P&ID/3D/schedule; reject incompatible ports and invalid edits; distinguish unknown clearance/support from pass; preserve old outputs when a worker fails; prevent stale results and mixed-revision issue. See the [conformance scenarios](10-model-implementation-and-validation.md) for source-linked examples and future tests.
+
+## 14. Expanded evidence and integration records
+
+These additions follow the [source crosswalk](12-source-integration-and-model-deltas.md). They use the common Fact, immutable-revision and dependency rules above. They are contract proposals, not a requirement to implement every table in R1. Exact private source locators are held outside this repository.
+
+| Record | Required fields / relationships | Invariant / introduction |
+| --- | --- | --- |
+| RemoteSourceObject | Provider/namespace, external ID, MIME, available modified/revision metadata, retrieval event, payload hash when available | Provider locator is not a content hash; unavailable revision stays unknown; R1 |
+| SourceRepresentation | Source revision, representation kind, extraction/export method/version, content hash, source-to-representation mapping, coverage | Parsed PDF text and rendered page are separate derived artifacts; R1 |
+| SourcePackageManifest | Container hash, members, dependencies, purpose, rights/use status, completeness | No automatic execution; missing companion makes package incomplete; R1 import |
+| PackageMemberReference | Container hash, normalized member path, member hash, size, CRC where available, format, unit/frame scope | Archive member need not have a remote object ID; reject traversal paths; R1 import |
+| UnitAssignment | Source representation/context, declared/inferred unit, evidence, applicability and review | A STEP file can contain inch and mm contexts; a DXF metric flag alone does not settle scale; R1 |
+| SourceTableBinding | Source revision/hash, physical zero-based page plus printed label, table/row/column/cell or merged span, header/footnote references, configuration join, source role | Field-level source bindings survive sparse cells and multi-source row assembly; R2 library |
+| SourceValueEncoding | Raw token, source unit/default policy, conditional encoding, parsed alternatives, method/version, missing reason | Negative tokens may use a different pressure unit; no unreviewed blank-to-default conversion; R1 source facts |
+| SourceDefaultPolicy | Source revision/field scope, condition, stated fallback, applicability and review | Describes document behavior; does not assert a project fact; R1 |
+| ReviewFlag | Claim/version/field binding, original token, proposed correction, rationale/method, severity, disposition, use restriction and decision refs | Structural parse success does not remove engineering-use restriction; R1 library |
+| RecognitionRun | Source revision, producer/version/configuration, input representations, output hashes, coverage/status/errors | Source-scoped rerun owns its derived output only; R4 |
+| ImageRepresentation | Page/frame, raster hash, DPI/dimensions, crop/rotation and transform, parent/tile offsets | Every bbox maps back through explicit invertible transforms; R4 |
+| RecognitionObservation | Run/source/frame, kind, bbox/polyline, raw/normalized/edited value, alternatives, method score, existence/promotion/review facets | Not a canonical component; multiple observations can reference one tag; R4 |
+| ObservationCorrection | Original observation version, replacement/delta, actor/time, reason, evidence and supersession | Append-only; manual changes survive reruns; R4 |
+| ObservationAssociation | Observation refs, candidate canonical refs, relation kind, inference basis/units/tolerance, disposition and decision | Proximity/tag attachment cannot silently create accepted physical topology; R4 |
+| OPCResolution | Source/target document-sheet-connector refs, designator/line candidates, direction basis, evidence and resolution state | Unresolved/conflicting cross-sheet match remains visible; R4 |
+| EvaluationRun | Dataset/version/split, ground-truth provenance, task/domain/taxonomy, method/version, class metrics, coverage, evidence context and outcome | Empty/no-ground-truth evaluation cannot pass; synthetic evidence is labeled; R4 |
+| QuantityCompleteness | Quantity result, expected/included/excluded/unresolved member counts, coverage denominator, reasons | Partial known subtotal is never labeled complete; R1 |
+| ImportReconciliationReceipt | Input/output hashes, source namespace/revision, canonical mappings, additions/changes/removals, preserved overrides, unresolved links/errors | Receiver transient row IDs never replace canonical UUIDs; R4 |
+| ValidatorResult | Interchange run, validator/version, executed/notRun/failed status, covered semantics/schema/graphics, diagnostics and artifact hash | Missing validator is not pass; separate independent checks; R3+ adapters |
+
+ReviewDecision gains explicit `axis` (existence/tagReading/attributeTruth/topology/installedIdentity/catalogQualification/projectApplicability), target field/version and evidence context. Notes without a verdict cannot close a review. An acceptance on one axis cannot implicitly accept another. This refines the earlier review model without introducing a second authority.
+
+## 15. Equipment, performance and fabrication detail
+
+| Record | Required fields / relationships | Invariant / introduction |
+| --- | --- | --- |
+| RatingBasis | Quantity kind, refrigerant, operating/ambient conditions, published versus normalized/actual duty, source method/version | Nominal tons are not automatically actual heat rejection; R2 |
+| AggregationBasis | Each/per-cell/per-module/total role, count, parent configuration, quantity/power basis | Motor shaft/nameplate/input quantities remain distinct; R2 |
+| CorrectionMethod | Input/output kinds, multiplicative direction, family/refrigerant applicability, grid axes/units/domain, missing cells, interpolation policy/version and qualification | No extrapolation or dash-to-zero/one fallback without a qualified policy; R5 calculation, R2 evidence |
+| HeatBalanceBoundary | DesignCase, included/excluded load allocations, compressor/oil-cooler branches and heat destination, evidence | Different oil-cooling boundaries produce different condenser duties; R2 |
+| FluidChamber | Equipment instance/version, medium/service, region memberships, interfaces and evidence | Shell/tube and distinct chambers cannot share one flattened rating; R2 |
+| PressureBoundary | Chamber/part scope, paired design/MAWP/temperature/MDMT/external-pressure facts, source and certification scope | Manufacturer certification is not whole installed-system acceptance; R2 |
+| NozzleScheduleEntry | Stable mark/key, chamber, physical port, projection/station/clocking, datum/view/frame, configuration applicability and source | Drawing coordinates require view/datum interpretation; no invented nozzle from equipment endpoint; R2 |
+| InsulationAssignment | Piece/component/region scope, system/thickness/jacket, accessory/valve-box treatment, zone and envelope refs | Straight length alone cannot quantity all insulation; R2 |
+| InventoryStateAssignment | DesignCase/region, medium, fill level/fraction and liquid/vapor state, source/method | Region volume differs from case-dependent charge; R2 |
+| BOMDefinitionRevision / BOMLine | Immutable assembly definition, parent/member identity, item/order/SAP alias, quantity/unit/basis, count role and source | Nested kits and separately counted children cannot inflate totals; R3 |
+| WeldRecord | Joint/piece endpoints, prep, weld ID/type/length basis, process/procedure revision and inspection refs | Planned weld is not completed/accepted weld; R3 |
+| FabricationTraceability | Piece/member, material heat/lot, MTR, procedure/welder refs, inspection/as-built state and evidence | Missing heat/certificate stays unknown; R3 |
+| ProcedureTemplateRevision | Source/revision, applicability, steps/prerequisites/restoration and required evidence | Blank checklist is template, not completed InspectionRecord; R2+ |
+| EngineeringRuleVersion | Source/edition, applicability, required inputs, algorithm/version, precedence/conflict/termination policy and qualification | No current requirement inferred from archived publication alone; R5 |
+| RuleEvaluation / ProposedGraphChange | Rule/version and pinned input snapshot, findings, proposed command diff, preconditions, conflicts, decision and resulting snapshot | Evaluation cannot mutate accepted graph; reviewed command validates atomically; R5 |
+
+Equipment-specific groups retain auxiliary pump vent/seal/oil/drain ports, startup/minimum-flow/protection cases, valve module ordering and temporary test/restoration procedures. Service, refrigerant and external/internal topology scope remain explicit. Support interfaces reference loading state, certified geometry and attachment/load evidence; a support solid touching pipe does not settle adequacy.
+
+Scene/telemetry adapters must preserve frame conversion and domain boundaries. The inspected water hydraulic implementation is evidence of an actual solver, not an ammonia property method. No visualization, telemetry binding or simulation result writes plant commands or approves engineering records through an implicit path.
+
+## 16. Panel-level drawing semantics
+
+`DrawingViewRegion` records source representation revision, page index, region geometry/frame, `viewKind` (schematic/plan/elevation/section/isometric/detail/legend), `scaleState` (known/notToScale/unknown), optional reviewed scale, view rotation/orientation, datum/legend scope and canonical representation links. One page can contain multiple view regions with different scale and coordinate meaning. Measurements require an applicable reviewed region transform; no page-wide scale inheritance across an unscaled panel. Preserve original printed scale text as evidence. This requirement follows direct representative drawing review, not a claim of automatic view segmentation.
