@@ -142,3 +142,7 @@ This project is [MIT](./LICENSE) licensed.
 ***
 
 _Not affiliated with Anthropic._
+
+## Industrial refrigeration direction
+
+See the [Industrial Refrigeration Studio blueprint](docs/refrigeration/README.md) for the proposed concept, verified valve station proof of concept, engineering data model, component system, workflows and gated roadmap. These documents describe proposed development; they do not announce implemented refrigeration capabilities.

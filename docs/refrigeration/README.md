@@ -1,0 +1,34 @@
+# Industrial Refrigeration Studio blueprint
+
+Status: proposed product specification, grounded in a working conceptual prototype. Updated: 2026-12-04. These documents describe intended behavior unless explicitly identified as verified. They do not announce implemented releases or approve an engineering design.
+
+## Read in this order
+
+| Document | Responsibility |
+| --- | --- |
+| [Concept and capabilities](01-concept-and-capabilities.md) | Product boundary, users, capabilities and investment decisions |
+| [Valve station proof of concept](02-valve-station-proof-of-concept.md) | Evidence, limitations, drawing review and concrete gaps |
+| [Engineering data model](03-engineering-data-model.md) | Canonical entities, fields, relationships and invariants |
+| [Reusable component system](04-reusable-component-system.md) | Catalog definitions, instances, ports, envelopes and qualification |
+| [Editing and engineering workflows](05-editing-and-engineering-workflows.md) | Commands, validation, review, issue and recovery behavior |
+| [Roadmap and release gates](06-roadmap-and-release-gates.md) | Working proofs first, vertical slice and measurable release criteria |
+
+## Decision summary
+
+Reuse the native application shell, agent adapters, geometry execution, viewer and drawing infrastructure. Invest primarily in engineering records, reusable components, editing tools and engineering workflows. Generated Python and meshes become derived artifacts rather than the authoritative project.
+
+Start with a reusable valve station vertical slice. Introduce a minimal P&ID representation early to prove shared identity. Expand into equipment arrangements and simple connected piping before isometrics, drawing recognition, estimating integration or engineering rules.
+
+Initial navigation has three areas: Project, Layout and Documents. Specialized equipment templates do not require separate applications or a dozen independent editors.
+
+## Evidence and scope
+
+The source review used commit `ed2ccaf44d3948f2e60339cdd018bae3e76aa44f`. The local Test Project was inspected on 2026-12-04; its geometry was independently rebuilt and checked. See the [evidence report](02-valve-station-proof-of-concept.md) for exactly what was and was not verified.
+
+Customer files, local project artifacts and manufacturer assets are not included here. The existing upstream license remains unchanged. Additional libraries and asset redistribution require their own review; this specification authorizes no new production dependency.
+
+## Documentation governance
+
+The data model document owns entity terminology. The component document owns catalog qualification. The workflow document owns state transitions. The roadmap owns release gates. Changes that contradict another document must update both in the same PR.
+
+Use `verified`, `proposed`, `unknown` and `deferred` explicitly. Unknown dimensions or ratings remain unknown; illustrative geometry must not silently become verified data. Numerical suitability percentages are not evidence of readiness.
